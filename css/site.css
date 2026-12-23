@@ -1,0 +1,1434 @@
+/* =========================================================================
+   REALCRAFT — AAA GAME SHOWCASE PORTAL DESIGN SYSTEM
+   Aesthetic: Obsidian Forge · Illuminated Emerald · Gilded Royal Gold
+   ========================================================================= */
+:root {
+  --bg: #06080c;
+  --bg-elev: #0c1017;
+  --surface: rgba(15, 20, 29, 0.78);
+  --surface-solid: #111621;
+  --surface-hover: #171f2e;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --emerald: #22c55e;
+  --emerald-bright: #4ade80;
+  --emerald-deep: #15803d;
+  --gold: #f59e0b;
+  --gold-bright: #fde047;
+  --sky: #38bdf8;
+  --crimson: #ef4444;
+  --text: #f8fafc;
+  --text-soft: #cbd5e1;
+  --dim: #8b9bb4;
+  --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.65);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+img, svg, canvas { display: block; }
+
+/* Ambient Subtle Architectural Grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.7), transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.7), transparent 78%);
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Scroll Reveal Choreography */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.85, 0.3, 1), transform 0.65s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================================
+   FLOATING GLASS NAVIGATION BAR
+   ========================================================================= */
+.nav-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  padding: 0 20px;
+  pointer-events: none;
+  transition: top 0.25s ease;
+}
+.nav-wrap.scrolled { top: 8px; }
+
+.nav-inner {
+  pointer-events: auto;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 16px 10px 20px;
+  border-radius: 16px;
+  background: rgba(8, 11, 17, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.nav-wrap.scrolled .nav-inner {
+  background: rgba(7, 9, 14, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 11px; }
+.brand-crest { width: 32px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(34, 197, 94, 0.4)); }
+.brand-text {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.brand-text span { color: var(--emerald-bright); }
+.brand-edition {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fde68a;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-links a {
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-cta { display: flex; align-items: center; gap: 8px; }
+.btn-nav-ghost {
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.btn-nav-ghost:hover { background: rgba(245, 158, 11, 0.24); transform: translateY(-1px); }
+
+.btn-nav-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #04130a;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+  border: 1px solid rgba(187, 247, 208, 0.7);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+}
+.btn-nav-play:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.55);
+}
+
+/* =========================================================================
+   FULL-BLEED CINEMATIC 3D HERO STAGE
+   ========================================================================= */
+.hero {
+  position: relative;
+  min-height: min(100svh, 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 112px 0 34px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(ellipse at 68% 42%, #132c4c 0%, #091221 52%, #05070b 100%);
+  transition: background 0.7s ease;
+}
+.hero[data-scene-mode="sunset"] {
+  background: radial-gradient(ellipse at 68% 42%, #5c2214 0%, #24101d 52%, #07070c 100%);
+}
+.hero[data-scene-mode="nether"] {
+  background: radial-gradient(ellipse at 68% 42%, #4a0e0e 0%, #1c070a 54%, #080406 100%);
+}
+.hero[data-scene-mode="sanctum"] {
+  background: radial-gradient(ellipse at 68% 42%, #2e1065 0%, #12092e 54%, #04020d 100%);
+}
+
+/* Interactive 3D Full-Bleed Canvas Layer */
+.hero-canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  touch-action: pan-y;
+}
+#hero-3d-canvas.ready { opacity: 1; }
+#hero-3d-canvas:active { cursor: grabbing; }
+
+/* Vignette Scrim so Left Editorial Copy is Razor-Legible while Right 3D Island Shines */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(6, 8, 12, 0.88) 0%, rgba(6, 8, 12, 0.56) 44%, rgba(6, 8, 12, 0.08) 78%, rgba(6, 8, 12, 0.3) 100%),
+    linear-gradient(180deg, rgba(6, 8, 12, 0.52) 0%, transparent 22%, transparent 74%, rgba(6, 8, 12, 0.94) 100%);
+}
+
+/* Graceful Fallback Scenic Backdrop if WebGL Disabled */
+.diorama-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 72% 45%, rgba(56, 189, 248, 0.22), transparent 44%),
+    radial-gradient(circle at 64% 60%, rgba(34, 197, 94, 0.2), transparent 40%);
+  transition: opacity 0.5s ease;
+}
+.diorama-fallback.hidden { opacity: 0; pointer-events: none; }
+
+.hero-grid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 580px) 1fr;
+  gap: 32px;
+  align-items: center;
+  margin: auto;
+  padding: 20px 24px 36px;
+  pointer-events: none;
+}
+.hero-copy { pointer-events: auto; }
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(11, 16, 24, 0.72);
+  border: 1px solid rgba(74, 222, 128, 0.38);
+  backdrop-filter: blur(10px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #a7f3d0;
+  margin-bottom: 18px;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8);
+  animation: pulseRing 2s infinite;
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+  70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.hero-copy h1 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(44px, 6.2vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: #fff;
+  margin-bottom: 20px;
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.55);
+}
+.hero-copy h1 .line-accent {
+  display: block;
+  background: linear-gradient(100deg, #4ade80 0%, #fde047 58%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #d5dfed;
+  max-width: 515px;
+  margin-bottom: 28px;
+}
+.hero-desc strong { color: #ffffff; font-weight: 700; }
+
+/* AAA Bevel Game Action Buttons */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.btn-hero-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 30px;
+  border-radius: 13px;
+  border: 1px solid rgba(187, 247, 208, 0.75);
+  border-bottom: 4px solid #14532d;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 45%, #16a34a 100%);
+  color: #03150a;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 16px 40px rgba(34, 197, 94, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+.btn-hero-play:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 22px 48px rgba(34, 197, 94, 0.56);
+}
+.btn-hero-play:active { transform: translateY(1px); }
+
+.btn-hero-alt, .btn-hero-save, .btn-hero-install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 21px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(13, 18, 28, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
+  backdrop-filter: blur(12px);
+  transition: all 0.15s ease;
+}
+.btn-hero-alt:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+.btn-hero-save { border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; background: rgba(12, 34, 52, 0.76); }
+.btn-hero-save:hover { background: rgba(14, 165, 233, 0.25); border-color: #7dd3fc; color: #fff; }
+.btn-hero-install { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; background: rgba(48, 30, 8, 0.75); }
+.btn-hero-install:hover { background: rgba(245, 158, 11, 0.26); color: #fff; }
+
+/* Floating 3D Stage Controls Dock (Right Side of Hero) */
+.hero-stage-controls {
+  pointer-events: auto;
+  justify-self: end;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.scene-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(8, 11, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.scene-hud-pill .fps-tag { color: #4ade80; }
+
+.scene-switcher {
+  display: inline-flex;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 13px;
+  background: rgba(8, 11, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+.scene-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.scene-mode-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.scene-mode-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fef08a;
+}
+.scene-mode-btn[data-mode="day"].active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #e0f2fe;
+}
+.scene-mode-btn[data-mode="nether"].active {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fecaca;
+}
+.scene-mode-btn[data-mode="sanctum"].active {
+  background: rgba(139, 92, 246, 0.28);
+  border-color: rgba(34, 211, 238, 0.65);
+  color: #a5f3fc;
+}
+
+/* Bottom Hero Telemetry Spec Bar */
+.hero-spec-strip {
+  position: relative;
+  z-index: 4;
+}
+.spec-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.spec-cell {
+  background: rgba(9, 13, 20, 0.84);
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.spec-val {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.spec-val span { color: var(--emerald-bright); }
+.spec-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--dim);
+  letter-spacing: 0.03em;
+}
+
+/* =========================================================================
+   SHARED SECTION CHROME
+   ========================================================================= */
+.section {
+  position: relative;
+  z-index: 2;
+  padding: 96px 0;
+}
+.section-band {
+  background: linear-gradient(180deg, rgba(13, 18, 28, 0.72) 0%, rgba(8, 11, 17, 0.92) 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.sec-head {
+  max-width: 720px;
+  margin-bottom: 44px;
+}
+.sec-head.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald-bright);
+  margin-bottom: 12px;
+}
+.sec-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--emerald-bright), transparent);
+}
+.sec-head.center .sec-eyebrow::before { display: none; }
+.sec-head h2 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(30px, 4.1vw, 46px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.sec-head p {
+  font-size: 15.5px;
+  color: var(--dim);
+  line-height: 1.65;
+}
+
+/* =========================================================================
+   INTERACTIVE GAMEPLAY CHAPTER THEATRE (#showcase)
+   ========================================================================= */
+.theatre-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.chapter-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chapter-btn {
+  position: relative;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 19, 28, 0.72);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+.chapter-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--emerald-bright);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.chapter-btn:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.chapter-btn.active {
+  background: linear-gradient(135deg, rgba(22, 34, 30, 0.92), rgba(14, 20, 30, 0.94));
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+.chapter-btn.active::before { opacity: 1; }
+.ch-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+  display: block;
+}
+.chapter-btn h3 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.chapter-btn p {
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+.theatre-stage {
+  background: linear-gradient(160deg, #121824 0%, #0b0f17 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+.theatre-stage::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.stage-visual-wrap {
+  position: relative;
+  height: 320px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #070a10;
+}
+#theatre-canvas {
+  width: 100%;
+  height: 100%;
+}
+.stage-visual-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(6, 9, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fde68a;
+  letter-spacing: 0.06em;
+}
+
+.stage-copy { position: relative; z-index: 2; }
+.stage-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--sky);
+  margin-bottom: 10px;
+}
+.stage-copy h3 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.stage-copy p {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.stage-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.metric-row { display: flex; flex-direction: column; gap: 5px; }
+.metric-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.metric-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.metric-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #22c55e, #fde047);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+.stage-chip {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.stage-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--emerald-bright);
+  transition: gap 0.15s ease, color 0.15s ease;
+}
+.stage-cta:hover { gap: 12px; color: #bbf7d0; }
+
+/* =========================================================================
+   ASYMMETRIC BENTO GRID & INTERACTIVE SHADER COMPARISON SLIDER
+   ========================================================================= */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+}
+.bento-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+.bento-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(18, 24, 36, 0.92), rgba(10, 13, 21, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.bento-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.bento-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--gold-bright);
+  margin-bottom: 10px;
+}
+.bento-card h3 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.bento-card p {
+  font-size: 13.5px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+/* Interactive 4K PBR vs Anime Cel Comparison Slider */
+.shader-compare {
+  position: relative;
+  height: 256px;
+  margin-top: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+#shader-compare-canvas {
+  width: 100%;
+  height: 100%;
+}
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0b0f17;
+  border: 2px solid #fff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+.compare-tag {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+.compare-tag.left { left: 12px; background: rgba(9, 13, 22, 0.8); border: 1px solid rgba(251, 191, 36, 0.5); color: #fde68a; }
+.compare-tag.right { right: 12px; background: rgba(9, 13, 22, 0.8); border: 1px solid rgba(56, 189, 248, 0.55); color: #bae6fd; }
+
+/* Bento Inner Mini Widgets */
+.coop-preview-bar {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(6, 9, 15, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.coop-peers { display: flex; align-items: center; gap: 8px; }
+.peer-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #061018;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.coop-room-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+
+.studio-mini-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.studio-mini-pill {
+  padding: 9px 6px;
+  border-radius: 9px;
+  background: rgba(6, 9, 15, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #d1fae5;
+}
+
+/* =========================================================================
+   CURATED SEED REALM PORTALS (#seeds)
+   ========================================================================= */
+.seed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.seed-card {
+  background: linear-gradient(170deg, #131a27 0%, #0b0f17 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.seed-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+}
+.seed-art {
+  position: relative;
+  height: 138px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.seed-art svg { width: 100%; height: 100%; }
+.seed-code-badge {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(6, 9, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fef08a;
+  backdrop-filter: blur(6px);
+}
+.seed-elev-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(6, 9, 14, 0.72);
+  color: #cbd5e1;
+}
+.seed-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+.seed-body h4 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.seed-body p {
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.55;
+  flex: 1;
+}
+.seed-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.seed-play-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #bbf7d0;
+  transition: all 0.15s ease;
+}
+.seed-play-btn:hover { background: #22c55e; color: #03150a; }
+.seed-copy-btn {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.seed-copy-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* =========================================================================
+   SAVED WORLDS COMMAND DECK (#site-worlds-section)
+   ========================================================================= */
+.worlds-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.site-worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.world-card {
+  background: linear-gradient(155deg, #131926 0%, #0b0f18 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.world-card:hover {
+  border-color: rgba(74, 222, 128, 0.4);
+  transform: translateY(-2px);
+}
+.world-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.world-card h4 { font-family: 'Outfit', 'Inter', sans-serif; font-size: 17px; font-weight: 800; color: #fff; }
+.world-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--dim); display: block; margin-top: 2px; }
+.world-lvl-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #86efac;
+  white-space: nowrap;
+}
+.world-card-stats { font-size: 12px; color: var(--dim); }
+.world-card-actions { display: flex; gap: 8px; margin-top: auto; }
+.world-btn-play {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #03150a;
+  background: linear-gradient(180deg, #4ade80, #22c55e);
+}
+.world-btn-sub, .world-btn-del {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: #e2e8f0;
+}
+.world-btn-del { color: #fca5a5; }
+.world-btn-sub:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+.world-btn-del:hover { border-color: rgba(248, 113, 113, 0.65); background: rgba(127, 29, 29, 0.4); }
+
+.world-empty-card {
+  grid-column: 1 / -1;
+  background: rgba(13, 18, 28, 0.72);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.world-empty-card strong { display: block; font-size: 16px; color: #fff; margin-bottom: 4px; }
+.world-empty-card p { font-size: 13.5px; color: var(--dim); }
+.world-empty-card code { font-family: 'JetBrains Mono', monospace; color: #7dd3fc; }
+
+/* =========================================================================
+   INTERACTIVE PC & MOBILE CONTROL DECK (#crossplay)
+   ========================================================================= */
+.platform-tabs {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 13px;
+  background: rgba(14, 19, 28, 0.9);
+  border: 1px solid var(--border);
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.platform-tab {
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.platform-tab.active {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #fff;
+}
+
+.control-deck {
+  background: linear-gradient(155deg, #121825 0%, #0a0e16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  box-shadow: var(--shadow-xl);
+}
+.deck-pane { display: none; }
+.deck-pane.active { display: contents; }
+
+/* Interactive Visual Keycap Cluster (PC) */
+.keycap-board {
+  background: #070a10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.keycap-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.vkey {
+  min-width: 52px;
+  height: 48px;
+  padding: 0 13px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1a2232 0%, #101622 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 3px solid #040609;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+}
+.vkey:hover, .vkey.active {
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  color: #03150a;
+  border-color: #86efac;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+}
+.vkey.wide { min-width: 112px; }
+
+/* Interactive Phone Mockup (Mobile) */
+.phone-rig {
+  background: #070a10;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: 18px 22px;
+  min-height: 230px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.16), transparent 60%);
+}
+.phone-sky-hint {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #bae6fd;
+  cursor: pointer;
+}
+.phone-joy {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.phone-joy:hover, .phone-joy.active { border-color: #fde047; box-shadow: 0 0 22px rgba(245, 158, 11, 0.4); }
+.phone-joy-knob {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fde047, #f59e0b);
+}
+.phone-arc { display: flex; align-items: flex-end; gap: 8px; }
+.phone-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s;
+}
+.phone-btn:hover, .phone-btn.active { transform: scale(1.08); border-color: #4ade80; background: rgba(22, 163, 74, 0.45); }
+
+.control-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.inspector-badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 7px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #86efac;
+}
+.control-inspector h4 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+}
+.control-inspector p {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+/* =========================================================================
+   TACTILE REALM LAUNCHPAD (#launcher)
+   ========================================================================= */
+.launchpad-box {
+  position: relative;
+  background: linear-gradient(145deg, #131b2b 0%, #0a0f18 100%);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+.launchpad-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--emerald-bright), var(--gold-bright), transparent);
+}
+.launchpad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0 26px;
+}
+.pad-group {
+  background: rgba(6, 9, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pad-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.pad-pills { display: flex; gap: 6px; }
+.pad-pill {
+  flex: 1;
+  padding: 9px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.pad-pill:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.pad-pill.active {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: rgba(74, 222, 128, 0.65);
+  color: #fff;
+}
+.pad-seed-row { display: flex; gap: 6px; }
+.pad-seed-input {
+  flex: 1;
+  min-width: 0;
+  background: #05070b;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+}
+.pad-seed-input:focus { border-color: var(--emerald-bright); }
+.pad-rand-btn {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pad-rand-btn:hover { background: rgba(245, 158, 11, 0.3); }
+
+.launchpad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================================================================
+   FOOTER
+   ========================================================================= */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 40px 0 46px;
+  border-top: 1px solid var(--border);
+  background: #05070a;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.footer-brand { font-size: 13.5px; color: var(--dim); }
+.footer-brand strong { color: #fff; letter-spacing: 0.04em; }
+.footer-links { display: flex; gap: 20px; font-size: 13px; font-weight: 600; color: var(--dim); }
+.footer-links a:hover { color: var(--emerald-bright); }
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+@media (max-width: 1060px) {
+  .hero-grid { grid-template-columns: 1fr; padding-top: 10px; }
+  .hero-stage-controls { justify-self: start; align-items: flex-start; margin-top: 12px; }
+  .theatre-shell, .theatre-stage, .bento-grid, .control-deck { grid-template-columns: 1fr; }
+  .chapter-nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .seed-grid { grid-template-columns: repeat(2, 1fr); }
+  .launchpad-grid { grid-template-columns: repeat(2, 1fr); }
+  .spec-bar { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 780px) {
+  .nav-links, .brand-edition, .btn-nav-ghost { display: none; }
+  .site-worlds-grid { grid-template-columns: 1fr; }
+  .section { padding: 68px 0; }
+}
+
+@media (max-width: 560px) {
+  .container { padding: 0 16px; }
+  .hero-grid { padding: 14px 16px 28px; }
+  .nav-inner { padding: 8px 12px 8px 14px; gap: 10px; }
+  .btn-nav-play { padding: 8px 13px; font-size: 11.5px; }
+  .hero { padding-top: 106px; min-height: auto; }
+  .hero-copy h1 { font-size: 42px; }
+  .chapter-nav, .seed-grid, .launchpad-grid { grid-template-columns: 1fr; }
+  .spec-bar { grid-template-columns: 1fr 1fr; }
+  .launchpad-box, .control-deck, .theatre-stage { padding: 20px; }
+  .studio-mini-grid { grid-template-columns: repeat(2, 1fr); }
+  .scene-switcher { flex-wrap: wrap; }
+}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0e1015" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<title>Play REALCRAFT — 3D Voxel Adventure</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div id="game-container">
+  <canvas id="gl-canvas"></canvas>
+</div>
+
+<div id="water-overlay"></div>
+<div id="damage-overlay"></div>
+<div id="lightning-overlay"></div>
+<div id="portal-overlay"></div>
+<div id="zoom-overlay"></div>
+<div id="cinema-overlay" aria-live="polite">
+  <div id="cinema-bar-top"></div>
+  <div id="cinema-bar-bot">
+    <span id="cinema-tag">CHRONICLE I</span>
+    <strong id="cinema-title">The Secret Beneath the Throne</strong>
+    <p id="cinema-line">“Something stirs beneath the obsidian...”</p>
+  </div>
+</div>
+<div id="react-studio-root"></div>
+
+<div id="cockpit-overlay">
+  <div id="cockpit-dash">
+    <span id="cockpit-title" style="color:#f59e0b;font-weight:800;">GT-SUPER COCKPIT</span>
+    <span id="cockpit-speed" style="color:#fff;font-weight:700;">0 KM/H</span>
+    <span id="cockpit-extra" style="color:#38bdf8;font-weight:700;">NITRO 100%</span>
+    <span style="color:#9ca3af;">[V] Camera · [R] Exit</span>
+  </div>
+</div>
+
+<!-- Tactical Precision Gap Crosshair -->
+<div id="crosshair">
+  <span class="ch-t"></span><span class="ch-b"></span><span class="ch-l"></span><span class="ch-r"></span>
+</div>
+<div id="target-hint"></div>
+<div id="pointer-hint">Click viewport to lock mouse aim · [Esc] Release</div>
+<div id="mine-progress-wrap">
+  <svg viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(12,13,18,0.65)" stroke-width="3.5" />
+    <circle id="mine-progress-circle" cx="20" cy="20" r="18" />
+  </svg>
+</div>
+
+<div id="toast"></div>
+<div id="autosave-pill">💾 Auto-Saved</div>
+<div id="achievement-banner">
+  <span id="ach-tag">ACHIEVEMENT UNLOCKED</span>
+  <strong id="ach-title">First Strike</strong>
+  <small id="ach-sub">Mine your first block</small>
+</div>
+<div id="loot-chips"></div>
+<div id="dmg-popups" aria-hidden="true"></div>
+
+<!-- Compact Co-op Chat & Waypoint Ping Bar [T] -->
+<div id="coop-chat-bar">
+  <input class="search-input" id="coop-chat-input" name="coop-chat" aria-label="Co-op chat message" placeholder="Type Co-op message (Enter to send · Esc to close)..." maxlength="110" />
+  <button class="tab-btn active" id="btn-coop-send" type="button">Send</button>
+  <button class="tab-btn" id="btn-coop-ping" type="button" title="Drop 3D Waypoint Ping (Y)">📍 Ping</button>
+  <button class="tab-btn" id="btn-coop-close" type="button" title="Close Chat">✕</button>
+</div>
+
+<!-- Game Top HUD -->
+<div id="hud-top">
+  <div class="hud-compass-pill">
+    <span class="hud-stat hud-biome-badge" id="hud-biome">Plains</span>
+    <span class="hud-sep"></span>
+    <span class="hud-stat" id="hud-coords">8, 32, 8</span>
+    <span class="hud-sep hud-hide-sm"></span>
+    <span class="hud-stat hud-hide-sm" id="hud-time">Day 1 · 09:00</span>
+    <span class="hud-sep hud-hide-xs"></span>
+    <span class="hud-stat hud-hide-xs"><span class="hud-dot"></span><span id="hud-fps">60 FPS</span></span>
+    <span class="mp-hud-pill" id="mp-pill" style="display:none;">CO-OP</span>
+  </div>
+
+  <div class="hud-right-wrap">
+    <div class="hud-actions">
+      <button class="hud-btn" id="btn-inv" title="Backpack &amp; Crafting (E)"><span class="hi">🎒</span><span class="ht">Bag</span><kbd>E</kbd></button>
+      <button class="hud-btn hud-btn-accent" id="btn-studio" title="World Studio &amp; Waypoints (B)"><span class="hi">⚛️</span><span class="ht">Studio</span><kbd>B</kbd></button>
+      <button class="hud-btn hud-hide-xs" id="btn-style" title="Toggle 4K PBR / Anime Shader (G)">4K PBR [G]</button>
+      <button class="hud-btn" id="btn-quick" title="Quick Tools">Tools ▾</button>
+      <button class="hud-btn" id="btn-pause" title="Game Menu &amp; Settings (P)"><span class="hi">⚙️</span><span class="ht">Menu</span><kbd>P</kbd></button>
+    </div>
+    <div id="quick-drawer">
+      <button class="hud-btn" id="btn-atlas" title="Interactive World Atlas &amp; Fast-Travel (J)">Atlas [J]</button>
+      <button class="hud-btn" id="btn-pov" title="Toggle 1st / 3rd Person POV (V)">1st POV [V]</button>
+      <button class="hud-btn" id="btn-map" title="Toggle Radar Minimap (Tab)">Map [Tab]</button>
+      <button class="hud-btn" id="btn-f3" title="Toggle Engine Stats (F3)">Stats [F3]</button>
+      <button class="hud-btn" id="btn-music" title="Ambient Music (N)">Music: Off</button>
+      <button class="hud-btn" id="btn-photo" title="Save 4K Screenshot (F2)">Photo [F2]</button>
+      <button class="hud-btn" id="btn-mode" title="Switch Survival/Creative (M)">Survival</button>
+      <button class="hud-btn" id="btn-mute" title="Mute Sound Effects">SFX On</button>
+      <a class="hud-btn" href="index.html" title="Return to REALCRAFT Showcase Website">Home ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- Story Mode Live Mission Objective Card -->
+<div id="mission-hud" aria-live="polite">
+  <div class="mission-top-row">
+    <span id="mission-step-badge">ACT I · MISSION 1 / 12</span>
+    <button class="mission-map-btn" id="btn-mission-map" type="button" title="Open Interactive World Atlas (J)">🗺️ Atlas</button>
+  </div>
+  <div class="mission-main-row">
+    <div class="mission-compass-box">
+      <span id="mission-nav-arrow">▲</span>
+      <span id="mission-dist">22m</span>
+    </div>
+    <div class="mission-text-col">
+      <div id="mission-title">Investigate the Royal Crypt</div>
+      <div id="mission-inst">Enter the Royal Palace ahead and descend the stairs behind the throne.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Vehicle, Glider & Jetpack Status -->
+<div id="vehicle-hud">
+  <span class="status-badge amber" id="veh-name">GT-SUPER</span>
+  <span id="veh-speed" style="font-family:'JetBrains Mono',monospace;">0 KM/H</span>
+  <span id="veh-extra" style="font-family:'JetBrains Mono',monospace;color:#38bdf8;">NITRO 100%</span>
+  <span id="veh-hint" style="color:#9ca3af;font-weight:500;">[Shift] Nitro · [Space] Drift · [V] Camera · [R] Exit</span>
+</div>
+<div id="glider-hud">SKY-GLIDER DEPLOYED · Hold [Space] to Glide</div>
+<div id="jetpack-hud">
+  <span style="color:#fb923c;">JETPACK [X]</span>
+  <div id="jetpack-fuel-track"><div id="jetpack-fuel-fill"></div></div>
+  <span id="jetpack-fuel-pct" style="font-family:'JetBrains Mono',monospace;">100%</span>
+</div>
+
+<!-- Boss Health Bar -->
+<div id="boss-bar-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:0.05em;">
+    <span id="boss-title" style="color:#fb923c;">OBSIDIAN GOLEM BOSS</span>
+    <span id="boss-hp-txt" style="font-family:'JetBrains Mono',monospace;">120 / 120</span>
+  </div>
+  <div id="boss-bar-track"><div id="boss-bar-fill"></div></div>
+</div>
+
+<!-- F3 Engine Telemetry -->
+<div id="telemetry-hud">
+  <div style="color:#fbbf24;font-weight:800;margin-bottom:4px;letter-spacing:0.05em;">REALCRAFT 4K ENGINE [F3]</div>
+  <div id="tel-fps">FPS: 60 (16.6 ms)</div>
+  <div id="tel-gpu">Draw Calls: 0 · Tris: 0</div>
+  <div id="tel-chunks">Active Chunks: 0 · Dirty: 0</div>
+  <div id="tel-pos">XYZ: 8.5 / 32.0 / 8.5</div>
+  <div id="tel-dir">Facing: North · Biome: Plains</div>
+</div>
+
+<!-- Corner Radar (Click to open Full-Screen World Atlas) -->
+<div id="minimap-wrap" title="Click to open Full-Screen World Atlas &amp; Fast-Travel [J]">
+  <div class="minimap-header"><span>RADAR · [J]</span><span id="minimap-mission-dist">N ▲</span></div>
+  <canvas id="minimap-canvas" width="124" height="124"></canvas>
+</div>
+
+<!-- Tactile Game Bottom Dock (Armor + Breath + Vitals + XP + Chamfered Hotbar) -->
+<div id="hud-bottom">
+  <div id="selected-label">Grass Block</div>
+  <div id="armor-row"></div>
+  <div id="breath-row"></div>
+  <div id="vitals-row">
+    <div class="vital-bar" id="hearts-bar"></div>
+    <div class="vital-bar" id="food-bar"></div>
+  </div>
+  <div id="xp-bar-wrap">
+    <div id="xp-bar-fill"></div>
+    <span id="xp-level-badge">LVL 0</span>
+  </div>
+  <div id="hotbar"></div>
+</div>
+
+<!-- Ergonomic Mobile Thumbstick + Action Arc -->
+<div id="touch-controls">
+  <div class="mobile-left-pad">
+    <div id="mobile-joystick" aria-label="Movement Joystick">
+      <div class="joy-sprint-hint" id="joy-sprint-ring">SPRINT</div>
+      <div id="joystick-knob"></div>
+    </div>
+  </div>
+
+  <div class="mobile-right-arc">
+    <div class="mobile-aux-row">
+      <button class="t-btn t-pill" id="touch-pov-btn" title="Switch Camera View">1st</button>
+      <button class="t-btn t-pill" id="touch-board" title="Board or Exit Vehicle">Ride</button>
+      <button class="t-btn t-pill" id="touch-crouch" title="Sneak or Descend">Sneak</button>
+      <button class="t-btn t-pill t-jet" id="touch-jetpack" title="Jetpack / Nitro">Jet</button>
+    </div>
+    <div class="mobile-main-row">
+      <button class="t-btn t-action t-place" id="touch-place"><span>USE</span><small>Place</small></button>
+      <button class="t-btn t-action t-mine" id="touch-mine"><span>MINE</span><small>Hit</small></button>
+      <button class="t-btn t-action t-jump" id="touch-jump"><span>JUMP</span><small>Glide</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- Direct-Entry Game Splash Plaque (Skipped automatically when launched via website Play button) -->
+<div id="start-screen">
+  <div class="splash-topbar">
+    <a class="splash-back" href="index.html">← REALCRAFT Website</a>
+    <div id="start-live-pills">
+      <button class="live-btn" id="btn-start-shader" type="button">Shader: 4K PBR</button>
+      <button class="live-btn" id="btn-start-time" type="button">Sky: Morning</button>
+    </div>
+  </div>
+
+  <div class="start-card">
+    <div class="start-crest-row">
+      <span class="game-crest-badge">⚔️ ADVENTURE LAUNCHER</span>
+      <span class="edition-tag">PC · MOBILE</span>
+    </div>
+    <h1 class="game-title">REAL<span>CRAFT</span></h1>
+    <p class="game-sub">Play the 12-Mission Act I &amp; II Thriller Story Campaign or jump straight into Free Sandbox Mode.</p>
+
+    <div class="option-grid">
+      <div class="field-box">
+        <span class="field-label">Game Mode</span>
+        <div class="seg-group" id="start-mode-group">
+          <button class="seg-btn active" data-mode="story" type="button"><span class="seg-title">📖 Story</span></button>
+          <button class="seg-btn" data-mode="survival" type="button"><span class="seg-title">🌍 Free</span></button>
+          <button class="seg-btn" data-mode="creative" type="button"><span class="seg-title">⚡ Creative</span></button>
+        </div>
+      </div>
+      <div class="field-box">
+        <span class="field-label">Graphics</span>
+        <div class="seg-group" id="start-quality-group">
+          <button class="seg-btn" data-quality="smooth" type="button"><span class="seg-title">Smooth</span></button>
+          <button class="seg-btn active" data-quality="ultra" type="button"><span class="seg-title">4K Ultra</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="option-grid">
+      <div class="field-box">
+        <span class="field-label">Controls</span>
+        <div class="seg-group" id="start-device-group">
+          <button class="seg-btn active" data-device="auto" type="button"><span class="seg-title">Auto</span></button>
+          <button class="seg-btn" data-device="pc" type="button"><span class="seg-title">PC</span></button>
+          <button class="seg-btn" data-device="mobile" type="button"><span class="seg-title">Mobile</span></button>
+        </div>
+      </div>
+      <div class="field-box">
+        <div class="seed-label-row">
+          <span class="field-label" style="margin-bottom:0;">Seed</span>
+          <div class="seed-presets">
+            <button class="seed-preset active" data-seed="4096" type="button">4096</button>
+            <button class="seed-preset" data-seed="7777" type="button">7777</button>
+            <button class="seed-preset" data-seed="2048" type="button">2048</button>
+          </div>
+        </div>
+        <div class="seed-row">
+          <input class="seed-input" id="seed-input" name="seed" aria-label="World Seed" value="4096" />
+          <button class="seed-rand-btn" id="btn-rand-seed" type="button" title="Random Seed">🎲</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary btn-enter-world" id="btn-play" type="button">
+      <span>START ADVENTURE</span>
+      <span class="btn-arrow">→</span>
+    </button>
+    <div class="start-secondary-row">
+      <button class="btn-secondary" id="btn-load-saved" style="display:none;" type="button">▶ Resume Saved World</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backpack & Crafting Modal -->
+<div class="modal-backdrop" id="inv-modal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>🎒 Backpack &amp; Crafting</span>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="craft">Craft</button>
+          <button class="tab-btn" data-tab="smelt">Furnace</button>
+          <button class="tab-btn" data-tab="enchant">✨ Enchants</button>
+          <button class="tab-btn" data-tab="achieve">🏆 Awards</button>
+          <button class="tab-btn" data-tab="mystery">🔮 Story</button>
+          <button class="tab-btn" data-tab="creative">All Items</button>
+        </div>
+      </div>
+      <button class="close-btn" id="btn-close-inv">✕</button>
+    </div>
+
+    <div id="tab-craft">
+      <div class="craft-toolbar">
+        <input class="search-input" id="craft-search" name="craft-search" aria-label="Search crafting recipes" placeholder="Search items (Car, Chopper, Armor, Sword)..." />
+        <div class="tab-bar" id="craft-cats">
+          <button class="tab-btn active" data-cat="all">All</button>
+          <button class="tab-btn" data-cat="tools">Tools &amp; Rides</button>
+          <button class="tab-btn" data-cat="combat">Combat</button>
+          <button class="tab-btn" data-cat="build">Build</button>
+        </div>
+      </div>
+      <div class="craft-split">
+        <div class="recipe-grid" id="craft-list"></div>
+        <div class="craft-detail" id="craft-detail"></div>
+      </div>
+    </div>
+
+    <div id="tab-smelt" style="display:none;">
+      <div class="inv-section-title">Furnace Smelting (Uses Coal or Wood Fuel)</div>
+      <div class="recipe-grid" id="smelt-list" style="max-height:240px;"></div>
+    </div>
+
+    <div id="tab-enchant" style="display:none;">
+      <div class="inv-section-title">Arcane Enchantments (Spend XP Levels + Royal Emeralds)</div>
+      <div class="enchant-grid" id="enchant-list"></div>
+    </div>
+
+    <div id="tab-achieve" style="display:none;">
+      <div class="inv-section-title" style="display:flex;justify-content:space-between;">
+        <span>REALCRAFT Achievements</span>
+        <span id="achieve-progress-lbl" style="color:#4ade80;">0 / 10 Unlocked</span>
+      </div>
+      <div class="achieve-grid" id="achieve-list"></div>
+    </div>
+
+    <div id="tab-mystery" style="display:none;">
+      <div class="inv-section-title" style="display:flex;justify-content:space-between;">
+        <span>The Shattered Chronicle — Act I &amp; II Campaign &amp; Mysteries</span>
+        <span id="mystery-progress-lbl" style="color:#7dd3fc;">0 / 10 Chronicles</span>
+      </div>
+      <div class="achieve-grid" id="mystery-list"></div>
+    </div>
+
+    <div id="tab-creative" style="display:none;">
+      <div class="inv-section-title">Creative Item Catalog (Click to Add)</div>
+      <div class="inv-grid" id="creative-grid"></div>
+    </div>
+
+    <div class="inv-section-title" style="display:flex; justify-content:space-between;">
+      <span>Backpack (Click/Tap slots to swap · Row 1 = Hotbar)</span>
+      <span id="armor-stat-label" style="color:#fbbf24;">Armor: 0 / 20</span>
+    </div>
+    <div class="inv-grid" id="inv-grid"></div>
+  </div>
+</div>
+
+<!-- Storage Chest Modal -->
+<div class="modal-backdrop" id="chest-modal">
+  <div class="modal-panel" style="max-width: 640px;">
+    <div class="modal-header">
+      <div class="modal-title">📦 Treasure Chest</div>
+      <button class="close-btn" id="btn-close-chest">✕</button>
+    </div>
+    <div class="inv-section-title">Chest Slots (Tap item to move)</div>
+    <div class="inv-grid" id="chest-grid"></div>
+    <div class="inv-section-title">Your Backpack</div>
+    <div class="inv-grid" id="chest-player-grid"></div>
+  </div>
+</div>
+
+<!-- Villager Trading Modal -->
+<div class="modal-backdrop" id="trade-modal">
+  <div class="modal-panel" style="max-width: 680px;">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>💎 Royal Emerald Merchant</span>
+        <span id="trade-emerald-count" style="font-size:12px;color:#4ade80;background:rgba(34,197,94,0.16);padding:3px 10px;border-radius:8px;border:1px solid rgba(74,222,128,0.4);">Emeralds: 0</span>
+      </div>
+      <button class="close-btn" id="btn-close-trade">✕</button>
+    </div>
+    <div class="inv-section-title">Exchange goods &amp; emeralds for rare gear</div>
+    <div class="trade-grid" id="trade-list"></div>
+  </div>
+</div>
+
+<!-- Pause / Settings Modal -->
+<div class="modal-backdrop" id="pause-modal">
+  <div class="modal-panel" style="max-width: 540px;">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ Game Menu &amp; Settings</div>
+      <button class="close-btn" id="btn-close-pause">✕</button>
+    </div>
+
+    <div class="settings-grid">
+      <div class="setting-row">
+        <label for="rng-render"><span>Render Distance</span><span id="val-render">5 Chunks</span></label>
+        <input type="range" id="rng-render" name="render-distance" min="2" max="10" value="5" />
+      </div>
+      <div class="setting-row">
+        <label for="rng-fov"><span>Camera FOV</span><span id="val-fov">72°</span></label>
+        <input type="range" id="rng-fov" name="camera-fov" min="60" max="105" step="1" value="72" />
+      </div>
+      <div class="setting-row">
+        <label for="rng-sens"><span>Look Sensitivity</span><span id="val-sens">1.0x</span></label>
+        <input type="range" id="rng-sens" name="look-sensitivity" min="0.4" max="2.2" step="0.1" value="1.0" />
+      </div>
+      <div class="setting-row">
+        <span class="setting-hdr"><span>Time of Day</span><span id="val-time">Morning</span></span>
+        <div class="seg-group">
+          <button class="seg-btn" id="btn-set-day">Day</button>
+          <button class="seg-btn" id="btn-set-sunset">Sunset</button>
+          <button class="seg-btn" id="btn-set-night">Night</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-hdr"><span>Weather &amp; Shadows</span><span id="val-weather">Clear</span></span>
+        <div class="seg-group">
+          <button class="seg-btn" id="btn-toggle-rain">Weather: Clear</button>
+          <button class="seg-btn active" id="btn-toggle-shadows">Shadows: On</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-hdr"><span>Parkour Auto-Step</span><span id="val-autostep">On</span></span>
+        <div class="seg-group">
+          <button class="seg-btn active" id="btn-toggle-autostep">1-Block Auto-Step: On</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label for="rng-touch-scale"><span>Mobile Touch Size</span><span id="val-touch-scale">1.0x</span></label>
+        <input type="range" id="rng-touch-scale" name="touch-scale" min="0.8" max="1.3" step="0.05" value="1.0" />
+      </div>
+      <div class="setting-row">
+        <span class="setting-hdr"><span>Mobile Haptics</span><span id="val-haptics">On</span></span>
+        <div class="seg-group">
+          <button class="seg-btn active" id="btn-toggle-haptics">Vibration: On</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Slot World Manager & Backup -->
+    <div class="pause-subpanel">
+      <div class="pause-subhead">
+        <span>🌍 Saved Worlds &amp; Backup</span>
+        <div style="display:flex;gap:5px;">
+          <button class="tab-btn" id="btn-export-json" type="button">Export JSON</button>
+          <button class="tab-btn" id="btn-import-json" type="button">Import JSON</button>
+          <input type="file" id="inp-import-json" name="import-json" aria-label="Import world JSON file" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+      <div id="worlds-list" class="worlds-list"></div>
+    </div>
+
+    <!-- LAN / Room Co-op Multiplayer -->
+    <div class="pause-subpanel">
+      <div class="pause-subhead">
+        <span>🌐 LAN Co-op Room</span>
+        <span id="mp-status" style="font-size:10.5px;color:#9ca3af;">Offline · Single Player</span>
+      </div>
+      <div class="mp-form-row">
+        <input class="search-input" id="mp-name" name="mp-name" aria-label="Player name" placeholder="Your Name" value="Explorer" style="min-width:95px;" />
+        <input class="search-input" id="mp-room" name="mp-room" aria-label="Co-op room code" placeholder="Room Code" value="REAL" style="max-width:110px;text-transform:uppercase;" />
+        <button class="tab-btn active" id="btn-mp-join" type="button">Join / Host</button>
+        <button class="tab-btn" id="btn-mp-leave" type="button">Leave</button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+      <button class="btn-secondary" id="btn-toggle-style">Style: Story Mode</button>
+      <button class="btn-secondary" id="btn-toggle-touch">Touch Controls: Auto</button>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+      <button class="btn-secondary" id="btn-save-world">💾 Save World</button>
+      <button class="btn-secondary" id="btn-new-world">World Setup</button>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+      <a class="btn-secondary" style="text-align:center;text-decoration:none;display:grid;place-items:center;" href="index.html">🌐 Main Website</a>
+      <button class="btn-zip" id="btn-download-zip-pause">⬇ Export .ZIP</button>
+    </div>
+    <button class="btn-primary" style="margin-top:0;" id="btn-resume">Resume Game →</button>
+  </div>
+</div>
+
+<!-- Full-Screen Interactive World Atlas & Fast-Travel Modal -->
+<div class="modal-backdrop" id="atlas-modal">
+  <div class="modal-panel" style="max-width: 780px;">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>🗺️ Interactive World Atlas</span>
+        <span id="atlas-dim-badge" style="font-size:11px;color:#38bdf8;background:rgba(14,165,233,0.16);padding:2px 9px;border-radius:7px;border:1px solid rgba(56,189,248,0.35);">OVERWORLD</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="tab-btn" id="btn-atlas-zoom-in" type="button" title="Zoom In">＋</button>
+        <button class="tab-btn" id="btn-atlas-zoom-out" type="button" title="Zoom Out">－</button>
+        <button class="tab-btn active" id="btn-atlas-center" type="button">Center You</button>
+        <button class="close-btn" id="btn-close-atlas">✕</button>
+      </div>
+    </div>
+    <div class="atlas-canvas-wrap">
+      <canvas id="atlas-canvas" width="560" height="330"></canvas>
+      <div class="atlas-legend">
+        <span><i style="background:#ffffff;"></i>You</span>
+        <span><i style="background:#facc15;"></i>Mission / Landmarks</span>
+        <span><i style="background:#22d3ee;"></i>Vehicles</span>
+        <span><i style="background:#4ade80;"></i>Co-op / Ping</span>
+        <span id="atlas-cursor-lbl" style="margin-left:auto;color:#cbd5e1;font-family:'JetBrains Mono',monospace;">Drag to Pan · Click to Pin</span>
+      </div>
+    </div>
+    <div class="inv-section-title" style="margin-top:8px;">⚡ Instant Landmark Fast-Travel (Click any destination)</div>
+    <div class="atlas-ft-grid" id="atlas-fast-travel"></div>
+  </div>
+</div>
+
+<!-- Death Screen -->
+<div id="death-screen">
+  <div class="death-card">
+    <div class="death-icon">💀</div>
+    <h2 style="font-size: 30px; font-weight: 900; color: #fecaca; letter-spacing: -0.02em;">YOU DIED</h2>
+    <p style="font-size: 13px; color: #fca5a5;">Your inventory &amp; gear are safe.</p>
+    <button class="btn-primary" style="max-width: 220px; margin-top: 4px;" id="btn-respawn">Respawn at Palace</button>
+  </div>
+</div>
+
+  <script src="js/zip-export.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/mobs.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/chunks-save.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/loop.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

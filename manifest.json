@@ -1,0 +1,18 @@
+{
+  "name": "REALCRAFT — 4K 3D Voxel Adventure",
+  "short_name": "REALCRAFT",
+  "description": "Free 4K browser 3D voxel sandbox for PC & Mobile with Royal Palace, GT Supercars, Choppers, Speedboats, Bosses, World Studio & Co-op.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0e1015",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

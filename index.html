@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#06080c" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<title>REALCRAFT — 4K Browser 3D Voxel Adventure &amp; Sandbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+
+<!-- FLOATING GLASS NAVIGATION -->
+<header class="nav-wrap" id="nav-wrap">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="REALCRAFT Home">
+      <svg class="brand-crest" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,6 56,19 32,32 8,19" fill="#4ade80"/>
+        <polygon points="8,19 32,32 32,58 8,45" fill="#16a34a"/>
+        <polygon points="56,19 32,32 32,58 56,45" fill="#0f766e"/>
+        <polygon points="32,12 48,21 32,30 16,21" fill="#fde047" opacity="0.35"/>
+      </svg>
+      <span class="brand-text">REAL<span>CRAFT</span></span>
+      <span class="brand-edition">4K WEBGL</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#showcase">Gameplay</a>
+      <a href="#engine">Engine</a>
+      <a href="#seeds">Seed Worlds</a>
+      <a href="#site-worlds-section">Saved Realms</a>
+      <a href="#crossplay">Controls</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn-nav-ghost" href="#launcher">Configure</a>
+      <a class="btn-nav-play" href="play.html?autoplay=1&amp;mode=story">PLAY STORY →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- FULL-BLEED CINEMATIC 3D HERO -->
+  <section class="hero" id="top" data-scene-mode="day">
+    <div class="hero-canvas-layer">
+      <div class="diorama-fallback" id="diorama-fallback"></div>
+      <canvas id="hero-3d-canvas" aria-label="Interactive 3D REALCRAFT Royal Archipelago"></canvas>
+    </div>
+    <div class="hero-scrim"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="pulse-dot"></span>
+          <span>INSTANT BROWSER 3D SANDBOX · LAN CO-OP · PC &amp; MOBILE</span>
+        </div>
+
+        <h1>
+          BUILD REALMS.
+          <span class="line-accent">RULE THE SKIES.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Play the <strong>12-Mission Act I &amp; II Thriller Story Campaign</strong> with an interactive <strong>Full-Screen World Atlas [J]</strong> &amp; 1-click Fast-Travel — parry bolts with the <strong>Royal Aegis Shield</strong>, ride the <strong>Neon Hoverbike &amp; Deep-Sea Mini-Sub</strong>, conquer the <strong>Sub-Zero Ice Citadel</strong> &amp; <strong>2-Phase Void Titan Boss</strong>, or roam freely at 60 FPS on PC, Mobile &amp; Gamepad!
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-hero-play" href="play.html?autoplay=1&amp;mode=story">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2.2v11.6L13.5 8 3.5 2.2z"/></svg>
+            <span>PLAY STORY MODE</span>
+          </a>
+          <a class="btn-hero-alt" href="play.html?autoplay=1&amp;mode=survival">Free Survival</a>
+          <a class="btn-hero-alt" href="play.html?autoplay=1&amp;mode=creative">Free Creative</a>
+          <a class="btn-hero-save" id="site-resume-btn" href="play.html?autoplay=1&amp;load=1" style="display:none;">Continue Saved Realm</a>
+          <button class="btn-hero-install" id="btn-install-pwa" type="button" style="display:none;">Install App</button>
+        </div>
+      </div>
+
+      <!-- FLOATING LIVE 3D SCENE CONTROLS -->
+      <div class="hero-stage-controls">
+        <div class="scene-hud-pill">
+          <span>LIVE 3D ARCHIPELAGO · DRAG TO ORBIT</span>
+          <span class="fps-tag" id="hero-fps-val">60 FPS</span>
+        </div>
+        <div class="scene-switcher" role="group" aria-label="3D Hero Lighting Mode">
+          <button class="scene-mode-btn active" type="button" data-mode="day">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            <span>Golden Day</span>
+          </button>
+          <button class="scene-mode-btn" type="button" data-mode="sunset">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 10V3M4.9 10.9l1.4 1.4M2 18h20M19.1 10.9l-1.4 1.4M8 18a4 4 0 0 1 8 0"/></svg>
+            <span>Sunset</span>
+          </button>
+          <button class="scene-mode-btn" type="button" data-mode="nether">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c2 4 6 6.2 6 11a6 6 0 1 1-12 0c0-2.5 1.3-4.6 3-6.2.2 1.8 1.2 2.8 2 3.2-.6-2.4-.2-5.4 1-8z"/></svg>
+            <span>The Nether</span>
+          </button>
+          <button class="scene-mode-btn" type="button" data-mode="sanctum">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 19 12 12 22 5 12 12 2"/></svg>
+            <span>Echo Sanctum</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SPEC TELEMETRY BAR -->
+    <div class="container hero-spec-strip">
+      <div class="spec-bar">
+        <div class="spec-cell">
+          <span class="spec-val">12 <span>MISSIONS</span></span>
+          <span class="spec-lbl">Act I &amp; II Story + World Atlas</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-val">5 <span>VEHICLES</span></span>
+          <span class="spec-lbl">GT · Chopper · Hoverbike · Sub · Boat</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-val">PARRY <span>+ DASH</span></span>
+          <span class="spec-lbl">Aegis Shield &amp; 2-Phase Boss</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-val">60 <span>FPS</span></span>
+          <span class="spec-lbl">PC · Touch · Gamepad API</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-val">LAN <span>CO-OP</span></span>
+          <span class="spec-lbl">Chat · 3D Pings &amp; Story Sync</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INTERACTIVE GAMEPLAY CHAPTER THEATRE -->
+  <section class="section" id="showcase" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">INSIDE REALCRAFT</span>
+        <h2>An Open-World Action Sandbox Built Without Limits</h2>
+        <p>Explore all four pillars of REALCRAFT—select any chapter below to inspect live gameplay systems, metrics, and direct spawn links.</p>
+      </div>
+
+      <div class="theatre-shell">
+        <div class="chapter-nav" role="tablist" aria-label="Gameplay Chapters">
+          <button class="chapter-btn active" type="button" data-chapter="vehicles">
+            <span class="ch-num">01 / MOBILITY</span>
+            <h3>5 Vehicles &amp; Garage Tuning</h3>
+            <p>GT-Super, Royal Chopper, Neon Hoverbike, Deep-Sea Mini-Sub, Speedboats &amp; custom paint/turbo stages.</p>
+          </button>
+          <button class="chapter-btn" type="button" data-chapter="combat">
+            <span class="ch-num">02 / COMBAT 2.0</span>
+            <h3>Parry Shield, Dash &amp; Bosses</h3>
+            <p>Royal Aegis Perfect Parry, Tactical Dash, Sentinel Laser Turrets, Frost Wraith &amp; 2-Phase Void Titan.</p>
+          </button>
+          <button class="chapter-btn" type="button" data-chapter="landmarks">
+            <span class="ch-num">03 / ACT I &amp; II CAMPAIGN</span>
+            <h3>12-Mission Story &amp; World Atlas</h3>
+            <p>Solve the Ice Citadel puzzle, dive the Abyss Vault, fast-travel via World Atlas [J] &amp; awaken the Heart of Echo.</p>
+          </button>
+          <button class="chapter-btn" type="button" data-chapter="rpg">
+            <span class="ch-num">04 / SURVIVAL &amp; CO-OP</span>
+            <h3>Farming, Fishing, Studio &amp; Co-op</h3>
+            <p>Wheat farming, 3D fishing rod, Blood Moon sieges, Gamepad support, Co-op chat [T] &amp; 3D pings [Y].</p>
+          </button>
+        </div>
+
+        <div class="theatre-stage">
+          <div class="stage-visual-wrap">
+            <canvas id="theatre-canvas" aria-label="Interactive Gameplay System Visualizer"></canvas>
+            <div class="stage-visual-tag" id="stage-visual-tag">TELEMETRY // GT-SUPER · CHOPPER · BOAT</div>
+          </div>
+
+          <div class="stage-copy">
+            <span class="stage-tag" id="stage-tag">HIGH-SPEED MOBILITY &amp; AERIAL FLIGHT</span>
+            <h3 id="stage-title">Drive, Drift, Sail &amp; Rule the Skies</h3>
+            <p id="stage-desc">Take the crimson GT-Super out of the Royal Courtyard with nitro flames and cockpit view, lift off the palace helipad in the Royal Chopper, skim ocean waves on the Hydro-Jet Speedboat, or chain Sky-Glider dives with Jetpack Mk.II thrusts.</p>
+            <div class="stage-metrics" id="stage-metrics"></div>
+            <div class="stage-chips" id="stage-chips"></div>
+            <a class="stage-cta" id="stage-cta" href="play.html?autoplay=1&amp;seed=4096">Spawn at the Royal Garage →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ENGINE BENTO + DRAGGABLE SHADER COMPARISON SLIDER -->
+  <section class="section section-band" id="engine" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">4K WEBGL ENGINE ARCHITECTURE</span>
+        <h2>Two Visual Worlds. Real-Time Co-op. Zero Plugins.</h2>
+        <p>Press <strong>G</strong> anytime in-world to swap the entire lighting and outline pipeline—or drag the live comparison handle below.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Left Large Bento: Interactive Shader Comparison Slider -->
+        <article class="bento-card">
+          <span class="bento-label">LIVE SHADER PREVIEW · DRAG SLIDER</span>
+          <h3>4K PBR Realism vs. Anime Cel Daylight</h3>
+          <p>Switch seamlessly between 13-tap HDR bloom, dynamic sun god-rays, and procedural bump maps—or crisp ink-outlined Anime Cel aesthetics at 60 FPS.</p>
+
+          <div class="shader-compare" id="shader-compare" aria-label="4K PBR vs Anime Cel comparison slider">
+            <canvas id="shader-compare-canvas"></canvas>
+            <span class="compare-tag left">4K PBR BLOOM</span>
+            <span class="compare-tag right">ANIME CEL SHADER</span>
+            <div class="compare-divider" id="compare-divider"></div>
+            <div class="compare-knob" id="compare-knob">⇄</div>
+          </div>
+        </article>
+
+        <!-- Right Stacked Bento Cards -->
+        <div class="bento-stack">
+          <article class="bento-card">
+            <span class="bento-label">WEBSOCKET ROOM RELAY</span>
+            <h3>Real-Time LAN Co-op Rooms</h3>
+            <p>Host or join a room code directly inside the Pause Menu. Friends appear as animated 3D voxel avatars with floating name tags and instant live block placement sync.</p>
+            <div class="coop-preview-bar">
+              <div class="coop-peers">
+                <span class="peer-avatar" style="background:#4ade80;">P1</span>
+                <span class="peer-avatar" style="background:#38bdf8;">P2</span>
+                <span class="peer-avatar" style="background:#f59e0b;">P3</span>
+                <span style="font-size:12px;color:#cbd5e1;font-weight:700;">Live Block &amp; Avatar Sync</span>
+              </div>
+              <span class="coop-room-code">ROOM: REAL</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-label">BUILT-IN REACT 18 TOOLSET</span>
+            <h3>Live World Studio &amp; 3D Blueprints</h3>
+            <p>Press <strong>B</strong> mid-adventure to warp straight to landmarks (including Floating Sky Islands), spawn bosses, or stamp full 3D structures with 15-step undo.</p>
+            <div class="studio-mini-grid">
+              <div class="studio-mini-pill">TOWERS</div>
+              <div class="studio-mini-pill">DOMES</div>
+              <div class="studio-mini-pill">BRIDGES</div>
+              <div class="studio-mini-pill">15× UNDO</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CURATED SEED REALM PORTALS -->
+  <section class="section" id="seeds" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">CURATED SEED GALLERY</span>
+        <h2>Four Iconic Realms Ready to Launch</h2>
+        <p>Every seed deterministically generates unique continents, villages, floating sky islands, desert pyramids, underwater shipwrecks, and Nether fortresses.</p>
+      </div>
+
+      <div class="seed-grid">
+        <article class="seed-card">
+          <div class="seed-art">
+            <svg viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g-royal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs>
+              <rect width="320" height="140" fill="url(#g-royal)"/>
+              <circle cx="255" cy="36" r="20" fill="#fde047" opacity="0.85"/>
+              <path d="M0 112 L65 78 L125 100 L195 66 L260 95 L320 74 L320 140 L0 140 Z" fill="#134e4a"/>
+              <rect x="118" y="64" width="84" height="46" fill="#e2e8f0"/><rect x="104" y="48" width="22" height="62" fill="#cbd5e1"/><rect x="194" y="48" width="22" height="62" fill="#cbd5e1"/>
+              <rect x="102" y="44" width="26" height="6" fill="#f59e0b"/><rect x="192" y="44" width="26" height="6" fill="#f59e0b"/><rect x="116" y="60" width="88" height="6" fill="#f59e0b"/>
+              <rect x="0" y="108" width="320" height="32" fill="#15803d"/><rect x="0" y="122" width="320" height="18" fill="#5c3a21"/>
+            </svg>
+            <span class="seed-code-badge">SEED 4096</span>
+            <span class="seed-elev-badge">SKY ISLAND +49m</span>
+          </div>
+          <div class="seed-body">
+            <h4>Royal Palace Citadel</h4>
+            <p>Flagship courtyard spawn with GT-Super, rooftop chopper helipad, emerald merchants, and a Floating Sky Island hovering right above.</p>
+            <div class="seed-actions">
+              <a class="seed-play-btn" href="play.html?autoplay=1&amp;seed=4096">Play Realm →</a>
+              <button class="seed-copy-btn" type="button" data-seed="4096">COPY</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="seed-card">
+          <div class="seed-art">
+            <svg viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g-alpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+              <rect width="320" height="140" fill="url(#g-alpine)"/>
+              <polygon points="15,140 95,38 175,140" fill="#334155"/><polygon points="95,38 72,68 118,68" fill="#f8fafc"/>
+              <polygon points="120,140 218,22 315,140" fill="#475569"/><polygon points="218,22 186,62 250,62" fill="#ffffff"/>
+              <rect x="0" y="116" width="320" height="24" fill="#cbd5e1"/>
+            </svg>
+            <span class="seed-code-badge">SEED 7777</span>
+            <span class="seed-elev-badge">SUMMIT +54m</span>
+          </div>
+          <div class="seed-body">
+            <h4>Alpine Frost Peaks</h4>
+            <p>Towering snowy ridges built for Sky-Glider dives, high-altitude Jetpack ascents, emerald veins, and mountain fortress builds.</p>
+            <div class="seed-actions">
+              <a class="seed-play-btn" href="play.html?autoplay=1&amp;seed=7777">Play Realm →</a>
+              <button class="seed-copy-btn" type="button" data-seed="7777">COPY</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="seed-card">
+          <div class="seed-art">
+            <svg viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g-ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="60%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#082f49"/></linearGradient></defs>
+              <rect width="320" height="140" fill="url(#g-ocean)"/>
+              <path d="M0 78 Q80 68 160 78 T320 78 L320 140 L0 140 Z" fill="#0284c7" opacity="0.72"/>
+              <rect x="116" y="106" width="84" height="16" fill="#78350f"/><rect x="154" y="82" width="6" height="26" fill="#92400e"/>
+              <circle cx="145" cy="94" r="3" fill="#e0f2fe"/><circle cx="150" cy="80" r="2.5" fill="#e0f2fe"/><circle cx="142" cy="68" r="2" fill="#e0f2fe"/>
+            </svg>
+            <span class="seed-code-badge">SEED 2048</span>
+            <span class="seed-elev-badge">DEEP SEA -12m</span>
+          </div>
+          <div class="seed-body">
+            <h4>Emerald Shipwreck Coast</h4>
+            <p>Wide azure waterways ideal for Hydro-Jet Speedboat racing, Aqua Affinity underwater diving, and hunting sunken shipwreck treasure vaults.</p>
+            <div class="seed-actions">
+              <a class="seed-play-btn" href="play.html?autoplay=1&amp;seed=2048">Play Realm →</a>
+              <button class="seed-copy-btn" type="button" data-seed="2048">COPY</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="seed-card">
+          <div class="seed-art">
+            <svg viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="g-desert" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+              <rect width="320" height="140" fill="url(#g-desert)"/>
+              <circle cx="72" cy="36" r="22" fill="#fef08a" opacity="0.88"/>
+              <polygon points="105,112 185,38 265,112" fill="#d97706"/>
+              <polygon points="185,38 265,112 200,112" fill="#b45309"/>
+              <rect x="0" y="110" width="320" height="30" fill="#eab308"/>
+            </svg>
+            <span class="seed-code-badge">SEED 9001</span>
+            <span class="seed-elev-badge">TEMPLE VAULTS</span>
+          </div>
+          <div class="seed-body">
+            <h4>Golden Pyramid Dunes</h4>
+            <p>Sun-scorched sandstone expanses concealing stepped Desert Pyramids packed with diamonds, gold, TNT, and Nether portal sites.</p>
+            <div class="seed-actions">
+              <a class="seed-play-btn" href="play.html?autoplay=1&amp;seed=9001">Play Realm →</a>
+              <button class="seed-copy-btn" type="button" data-seed="9001">COPY</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LIVE SAVED WORLDS COMMAND DECK -->
+  <section class="section section-band" id="site-worlds-section" data-reveal>
+    <div class="container">
+      <div class="worlds-header-row">
+        <div class="sec-head" style="margin-bottom:0;">
+          <span class="sec-eyebrow">MULTI-SLOT SAVE COMMANDER</span>
+          <h2>Your Saved Worlds &amp; JSON Backups</h2>
+          <p>Auto-saved every 60 seconds in your browser. Continue any realm instantly, export a portable <code>.realcraft.json</code> snapshot, or import a friend's world.</p>
+        </div>
+        <div>
+          <button class="btn-hero-alt" id="site-import-btn" type="button">Import World JSON</button>
+          <input type="file" id="site-import-input" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <div id="site-worlds-grid" class="site-worlds-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE PC & MOBILE CONTROL DECK -->
+  <section class="section" id="crossplay" data-reveal>
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">ENGINEERED FOR EVERY DEVICE</span>
+        <h2>Precision Desktop Controls. Ergonomic Mobile Rig.</h2>
+        <p>Switch platforms below and hover or tap any keycap or touch control to inspect how REALCRAFT plays on your screen.</p>
+      </div>
+
+      <div class="platform-tabs" role="tablist">
+        <button class="platform-tab active" type="button" data-platform="pc">Desktop / PC Keyboard &amp; Mouse</button>
+        <button class="platform-tab" type="button" data-platform="mobile">Phone &amp; Tablet Analog Touch Rig</button>
+      </div>
+
+      <div class="control-deck">
+        <!-- PC Pane -->
+        <div class="deck-pane active" data-pane="pc">
+          <div class="keycap-board">
+            <div class="keycap-row">
+              <button class="vkey active" type="button" data-ctrl="wasd">W A S D</button>
+              <button class="vkey" type="button" data-ctrl="mouse">MOUSE</button>
+              <button class="vkey wide" type="button" data-ctrl="clicks">L / R CLICK</button>
+            </div>
+            <div class="keycap-row">
+              <button class="vkey" type="button" data-ctrl="r">R</button>
+              <button class="vkey" type="button" data-ctrl="j">J</button>
+              <button class="vkey" type="button" data-ctrl="v">V</button>
+              <button class="vkey" type="button" data-ctrl="u">U</button>
+              <button class="vkey" type="button" data-ctrl="g">G</button>
+              <button class="vkey" type="button" data-ctrl="e">E</button>
+              <button class="vkey" type="button" data-ctrl="b">B</button>
+              <button class="vkey" type="button" data-ctrl="p">P</button>
+            </div>
+            <div class="keycap-row">
+              <button class="vkey" type="button" data-ctrl="ctrl">CTRL</button>
+              <button class="vkey wide" type="button" data-ctrl="shift">SHIFT</button>
+              <button class="vkey wide" type="button" data-ctrl="space">SPACEBAR</button>
+              <button class="vkey" type="button" data-ctrl="y">Y / T</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Pane -->
+        <div class="deck-pane" data-pane="mobile">
+          <div class="phone-rig">
+            <button class="phone-sky-hint" type="button" data-ctrl="m_look">MULTI-TOUCH SWIPE LOOK ZONE</button>
+            <button class="phone-joy" type="button" data-ctrl="m_joy" aria-label="Analog Thumbstick">
+              <span class="phone-joy-knob"></span>
+            </button>
+            <div class="phone-arc">
+              <button class="phone-btn" type="button" data-ctrl="m_use">USE</button>
+              <button class="phone-btn" type="button" data-ctrl="m_mine" style="width:60px;height:60px;border-color:rgba(248,113,113,0.7);">MINE</button>
+              <button class="phone-btn" type="button" data-ctrl="m_jump" style="border-color:rgba(74,222,128,0.7);">JUMP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared Live Inspector Panel -->
+        <div class="control-inspector">
+          <span class="inspector-badge" id="ctrl-badge">MOVEMENT &amp; STEERING</span>
+          <h4 id="ctrl-title">WASD Directional Control</h4>
+          <p id="ctrl-desc">Walk across biomes, steer the GT-Super car, bank the Royal Chopper, or pilot the Hydro-Jet Speedboat across oceans.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <a class="btn-nav-play" href="play.html?autoplay=1&amp;device=pc">Launch PC Mode →</a>
+            <a class="btn-hero-alt" style="padding:9px 16px;font-size:12.5px;" href="play.html?autoplay=1&amp;device=mobile">Launch Mobile UI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: TACTILE CUSTOM REALM LAUNCHPAD -->
+  <section class="section section-band" id="launcher" data-reveal>
+    <div class="container">
+      <div class="launchpad-box">
+        <div class="sec-head" style="margin-bottom:0;">
+          <span class="sec-eyebrow">CUSTOM REALM LAUNCHPAD</span>
+          <h2>Configure Your World &amp; Drop Straight In</h2>
+          <p>Select your ruleset, shader preset, input profile, and seed—REALCRAFT will boot directly into your custom 3D realm.</p>
+        </div>
+
+        <form id="site-launcher-form" action="play.html" method="get">
+          <input type="hidden" name="autoplay" value="1" />
+          <input type="hidden" name="mode" id="launch-mode" value="story" />
+          <input type="hidden" name="quality" id="launch-quality" value="ultra" />
+          <input type="hidden" name="device" id="launch-device" value="auto" />
+
+          <div class="launchpad-grid">
+            <div class="pad-group">
+              <span class="pad-label">Game Mode</span>
+              <div class="pad-pills" data-target="launch-mode">
+                <button class="pad-pill active" type="button" data-value="story">📖 Story Mode</button>
+                <button class="pad-pill" type="button" data-value="survival">🌍 Free Survival</button>
+                <button class="pad-pill" type="button" data-value="creative">⚡ Free Creative</button>
+              </div>
+            </div>
+
+            <div class="pad-group">
+              <span class="pad-label">Graphics Preset</span>
+              <div class="pad-pills" data-target="launch-quality">
+                <button class="pad-pill active" type="button" data-value="ultra">4K Ultra</button>
+                <button class="pad-pill" type="button" data-value="smooth">Smooth 60</button>
+              </div>
+            </div>
+
+            <div class="pad-group">
+              <span class="pad-label">Control Layout</span>
+              <div class="pad-pills" data-target="launch-device">
+                <button class="pad-pill active" type="button" data-value="auto">Auto</button>
+                <button class="pad-pill" type="button" data-value="pc">PC</button>
+                <button class="pad-pill" type="button" data-value="mobile">Mobile</button>
+              </div>
+            </div>
+
+            <div class="pad-group">
+              <span class="pad-label">World Seed</span>
+              <div class="pad-seed-row">
+                <input class="pad-seed-input" type="text" name="seed" id="launch-seed" value="4096" aria-label="World Seed" />
+                <button class="pad-rand-btn" id="pad-rand-seed" type="button" title="Randomize Seed">RAND</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="launchpad-actions">
+            <button class="btn-hero-play" type="submit">
+              <span>LAUNCH REALCRAFT WORLD →</span>
+            </button>
+            <a class="btn-hero-alt" href="play.html">Open Title Screen Instead</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>REALCRAFT 4K</strong> — Engineered with Three.js WebGL, React 18 Studio &amp; Zero-Dependency WebSocket Co-op.
+    </div>
+    <div class="footer-links">
+      <a href="#top">Back to Top</a>
+      <a href="play.html?autoplay=1&amp;mode=story">Story Mode</a>
+      <a href="play.html?autoplay=1&amp;mode=survival">Free Survival</a>
+      <a href="play.html?autoplay=1&amp;mode=creative">Free Creative</a>
+      <a href="play.html?autoplay=1&amp;device=mobile">Mobile Edition</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
