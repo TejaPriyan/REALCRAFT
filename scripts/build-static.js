@@ -9,7 +9,7 @@ const DIST = path.join(ROOT, 'dist');
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 
-const PUBLIC_FILES = ['index.html', 'play.html', 'manifest.json', 'sw.js'];
+const PUBLIC_FILES = ['index.html', 'play.html', 'manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml', 'llms.txt'];
 const PUBLIC_DIRS = ['assets', 'css', 'js'];
 
 for (const file of PUBLIC_FILES) {

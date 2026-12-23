@@ -1,0 +1,24 @@
+# REALCRAFT
+
+> 4K 3D browser voxel adventure and sandbox by Teja Priyan, built with Three.js WebGL, React 18 World Studio, PWA offline support, and a zero-dependency RFC 6455 LAN WebSocket co-op server.
+
+## Live URLs
+- [Showcase & World Launcher](https://realcraft-kappa.vercel.app/)
+- [Direct Game Client](https://realcraft-kappa.vercel.app/play.html)
+- [Source Code (GitHub)](https://github.com/TejaPriyan/REALCRAFT)
+
+## Core Features
+- **12-Mission Act I & II Story Campaign:** Guided chronicle missions across the Royal Palace Crypt, Sub-Zero Ice Citadel, Abyss Vault, and a 2-Phase Void Titan Boss, paired with an interactive Full-Screen World Atlas (`J`) and 1-click Fast-Travel.
+- **Game Modes:** Story Mode, Free Survival, and Free Creative with multi-slot local save persistence and portable `.realcraft.json` export/import.
+- **5 Vehicles & Aerial Mobility:** GT-Super car with nitro & cockpit view, Royal Chopper, Neon Hoverbike, Deep-Sea Mini-Sub, Hydro-Jet Speedboat, plus Sky-Glider and Jetpack Mk.II.
+- **Combat 2.0 & Visual Shaders:** Royal Aegis Shield perfect parry, tactical dash, instant switching between 4K PBR bloom and Anime Cel shading (`G`), and built-in React 18 World Studio (`B`) with 3D blueprint stamping and 15-step undo.
+- **Cross-Platform & Co-op:** 60 FPS on PC keyboard/mouse, ergonomic mobile touch rig, Gamepad API, installable offline PWA, and real-time LAN WebSocket co-op rooms with chat (`T`) and 3D pings (`Y`).
+
+## Tech Stack
+- Three.js r128 WebGL procedural voxel engine & custom shader pipelines
+- React 18 in-world studio UI overlay
+- Zero-dependency Node.js HTTP + RFC 6455 WebSocket server (`server.js`)
+- Static PWA bundle deployed on Vercel (`scripts/build-static.js`)
+
+## Author
+- Teja Priyan — [GitHub](https://github.com/TejaPriyan)
